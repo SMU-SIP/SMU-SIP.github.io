@@ -1,1 +1,918 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#0C1424">
+<title>十九，久也 · 大学生科创实践中心第十九届换届纪念</title>
+<meta name="description" content="写给大学生科创实践中心第十九届换届：一个十七届主席的私人纪念页。">
+<style>
+/* ============================================================
+   变量与基础
+   ============================================================ */
+:root{
+  --ink:        #0C1424;
+  --ink-soft:   #16213A;
+  --paper:      #F2F5FB;
+  --paper-deep: #E5EBF6;
+  --card:       #FBFCFE;
+  --accent:     #2B57D6;   /* 浅底上的蓝 */
+  --accent-lit: #6C9FFF;   /* 深底上的蓝 */
+  --text:       #2A3444;
+  --muted:      #7E8A9C;
+  --line:       rgba(12,20,36,.13);
+  --line-dark:  rgba(236,242,255,.15);
+  --pad:        clamp(20px, 6.2vw, 34px);
+  --ease:       cubic-bezier(.22,.68,.24,1);
+  --sans: "PingFang SC","HarmonyOS Sans SC","MiSans","Hiragino Sans GB",
+          "Source Han Sans SC","Noto Sans SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  --serif: "Songti SC","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif;
+}
+
+/* 深色底换成更亮的蓝，保证可读性 */
+.hero,
+.section--dark,
+.finale,
+.band{
+  --accent: var(--accent-lit);
+}
+
+*,*::before,*::after{ box-sizing:border-box; }
+
+html{
+  -webkit-text-size-adjust:100%;
+  scroll-behavior:smooth;
+  background:var(--paper);
+}
+
+body{
+  margin:0;
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.9;
+  color:var(--text);
+  background:var(--paper);
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+
+img,svg{ display:block; max-width:100%; }
+::selection{ background:var(--accent); color:#fff; }
+
+a{ color:inherit; }
+
+.wrap{
+  width:100%;
+  max-width:680px;
+  margin-inline:auto;
+  padding-inline:var(--pad);
+}
+
+/* 阅读进度条 */
+.progress{
+  position:fixed; inset:0 0 auto 0;
+  height:3px; z-index:90;
+  background:transparent;
+  pointer-events:none;
+}
+.progress span{
+  display:block; height:100%; width:100%;
+  background:var(--accent-lit);
+  transform:scaleX(0);
+  transform-origin:0 50%;
+  will-change:transform;
+}
+
+/* ============================================================
+   首屏
+   ============================================================ */
+.hero{
+  position:relative;
+  min-height:100vh;
+  min-height:100svh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  background:var(--ink);
+  color:var(--paper);
+  overflow:hidden;
+  padding-top:calc(env(safe-area-inset-top) + 28px);
+  padding-bottom:calc(env(safe-area-inset-bottom) + 96px);
+}
+
+.hero__bg{ position:absolute; inset:0; pointer-events:none; }
+
+.ring{
+  position:absolute;
+  top:9%;
+  right:-26%;
+  width:min(86vw,420px);
+  aspect-ratio:1;
+  border:1px dashed rgba(108,159,255,.26);
+  border-radius:50%;
+  animation:spin 70s linear infinite;
+}
+.ring::after{
+  content:"";
+  position:absolute; inset:14%;
+  border:1px solid rgba(108,159,255,.12);
+  border-radius:50%;
+}
+
+/* 首屏底部信息条 */
+.hero__bar{
+  position:absolute;
+  left:0; right:0;
+  margin-inline:auto;
+  width:min(calc(100% - 2 * var(--pad)), calc(680px - 2 * var(--pad)));
+  bottom:calc(env(safe-area-inset-bottom) + 22px);
+  display:flex; align-items:center; justify-content:space-between; gap:14px;
+  padding-top:13px;
+  border-top:1px solid var(--line-dark);
+  opacity:0;
+  animation:fadeUp 1s var(--ease) 1.15s forwards;
+}
+
+.hero__note{
+  display:flex; align-items:center; gap:9px;
+  margin:0;
+  font-size:.64rem;
+  letter-spacing:.16em;
+  white-space:nowrap;
+  color:rgba(242,245,251,.5);
+}
+.hero__note i{
+  width:7px; height:7px;
+  border-radius:50%;
+  background:var(--accent);
+  animation:lamp 2.8s ease-out infinite;
+}
+
+.hero__scroll{
+  display:flex; align-items:center; gap:7px;
+  font-size:.62rem;
+  letter-spacing:.3em;
+  white-space:nowrap;
+  color:rgba(242,245,251,.42);
+}
+.hero__scroll svg{
+  width:11px; height:11px;
+  animation:bob 1.9s ease-in-out infinite;
+}
+
+.hero__rule{
+  position:absolute;
+  left:0; right:0;
+  margin-inline:auto;
+  width:min(calc(100% - 2 * var(--pad)), calc(680px - 2 * var(--pad)));
+  top:calc(env(safe-area-inset-top) + 26px);
+  height:1px;
+  background:var(--line-dark);
+}
+
+.hero__inner{ position:relative; width:100%; }
+
+.tag{
+  display:flex; align-items:center; gap:9px;
+  margin:0 0 clamp(22px,7vw,34px);
+  font-size:.72rem;
+  letter-spacing:.26em;
+  color:rgba(242,245,251,.62);
+}
+.tag b{
+  font-weight:500;
+  letter-spacing:.26em;
+}
+.tag i{
+  width:16px; height:1px; background:var(--accent);
+  display:inline-block;
+}
+
+/* 巨大的 19 */
+.num{
+  display:flex;
+  align-items:flex-end;
+  gap:.015em;
+  margin:0 0 .18em -.045em;
+  font-size:clamp(6.4rem, min(41vw, 34vh), 12rem);
+  font-weight:800;
+  line-height:.84;
+  letter-spacing:-.055em;
+}
+.num__d{
+  display:flex; align-items:flex-end;
+  height:.9em;
+  overflow:hidden;
+}
+.num__d i{
+  display:block;
+  font-style:normal;
+  line-height:.84;
+  transform:translateY(102%);
+  animation:numIn 1.05s var(--ease) forwards;
+}
+.num__d:nth-of-type(2) i{ animation-delay:.12s; }
+.num__d:nth-of-type(2) i{ color:var(--accent); }
+
+.num__cn{
+  font-size:clamp(.8rem,3.3vw,1rem);
+  font-weight:400;
+  line-height:1.2;
+  letter-spacing:.18em;
+  writing-mode:vertical-rl;
+  color:rgba(242,245,251,.66);
+  margin-bottom:.42em;
+  margin-left:.34em;
+  transform:translateY(10px);
+  opacity:0;
+  animation:fadeUp .9s var(--ease) .62s forwards;
+}
+
+.hero__sub{
+  display:flex; align-items:center; gap:12px;
+  margin:0 0 clamp(18px,5vw,26px);
+  font-size:clamp(.74rem,3vw,.82rem);
+  letter-spacing:.42em;
+  color:rgba(242,245,251,.78);
+  opacity:0;
+  animation:fadeUp .9s var(--ease) .48s forwards;
+}
+.hero__sub::before{
+  content:""; width:34px; height:2px; background:var(--accent); flex:none;
+}
+
+.hero__line{
+  margin:0;
+  max-width:19em;
+  font-family:var(--serif);
+  font-size:clamp(1.05rem,4.4vw,1.25rem);
+  line-height:1.95;
+  letter-spacing:.04em;
+  color:rgba(242,245,251,.9);
+  opacity:0;
+  animation:fadeUp 1s var(--ease) .78s forwards;
+}
+
+/* ============================================================
+   通用版块
+   ============================================================ */
+.section{
+  position:relative;
+  padding-block:clamp(64px,15vw,104px);
+}
+.section--tight{ padding-block:clamp(48px,11vw,76px); }
+.section--dark{ background:var(--ink); color:var(--paper); }
+.section--paper2{ background:var(--paper-deep); }
+
+.chapter{
+  display:flex; align-items:center; gap:12px;
+  margin:0 0 18px;
+  font-size:.68rem;
+  letter-spacing:.28em;
+  color:var(--muted);
+}
+.chapter b{
+  font-weight:700;
+  color:var(--accent);
+  letter-spacing:.12em;
+}
+.chapter::after{
+  content:""; flex:1; height:1px; background:var(--line);
+}
+.section--dark .chapter{ color:rgba(242,245,251,.5); }
+.section--dark .chapter::after{ background:var(--line-dark); }
+
+h2{
+  margin:0 0 clamp(20px,5vw,30px);
+  font-size:clamp(1.5rem,6.2vw,2rem);
+  line-height:1.45;
+  font-weight:800;
+  letter-spacing:.015em;
+  color:var(--ink);
+}
+.section--dark h2{ color:var(--paper); }
+
+p{ margin:0 0 1.15em; }
+p:last-child{ margin-bottom:0; }
+
+.body-text{
+  font-size:clamp(.95rem,3.9vw,1rem);
+  line-height:2.05;
+  color:var(--text);
+}
+.section--dark .body-text{ color:rgba(242,245,251,.82); }
+
+/* 引文 */
+.quote{
+  position:relative;
+  margin:clamp(28px,7vw,40px) 0 0;
+  padding:2px 0 2px 20px;
+  border-left:3px solid var(--accent);
+  font-family:var(--serif);
+  font-size:clamp(1.02rem,4.3vw,1.18rem);
+  line-height:1.95;
+  letter-spacing:.03em;
+  color:var(--ink);
+}
+.quote span{ display:block; margin-top:10px; font-family:var(--sans); font-size:.76rem; letter-spacing:.18em; color:var(--muted); }
+
+/* ============================================================
+   时间轴
+   ============================================================ */
+.tl{
+  position:relative;
+  margin-top:clamp(30px,7vw,44px);
+  padding-left:42px;
+}
+.tl__track,
+.tl__fill{
+  position:absolute;
+  left:9px; top:14px;
+  width:2px;
+  border-radius:2px;
+}
+.tl__track{ height:calc(100% - 20px); background:var(--line); }
+.tl__fill{
+  height:calc(100% - 20px);
+  background:var(--accent);
+  transform:scaleY(0);
+  transform-origin:50% 0;
+  transition:transform .18s linear;
+}
+
+.tl__item{
+  position:relative;
+  padding-bottom:clamp(30px,7vw,42px);
+}
+.tl__item:last-child{ padding-bottom:0; }
+
+.tl__item::before{
+  content:"";
+  position:absolute;
+  left:-41px; top:6px;
+  width:12px; height:12px;
+  border-radius:50%;
+  background:var(--paper);
+  border:2px solid var(--ink);
+  transition:background .45s var(--ease), border-color .45s var(--ease), transform .45s var(--ease);
+}
+.tl__item.in::before{
+  background:var(--accent);
+  border-color:var(--accent);
+  transform:scale(1.12);
+}
+.tl__item.in::after{
+  content:"";
+  position:absolute;
+  left:-41px; top:6px;
+  width:12px; height:12px;
+  border-radius:50%;
+  border:2px solid var(--accent);
+  animation:ring .9s ease-out .1s 1 both;
+}
+
+.tl__head{
+  display:flex; align-items:baseline; gap:10px;
+  margin-bottom:8px;
+}
+.tl__year{
+  font-size:clamp(1.28rem,5.6vw,1.5rem);
+  font-weight:800;
+  letter-spacing:.02em;
+  color:var(--ink);
+  font-variant-numeric:tabular-nums;
+}
+.tl__role{
+  font-size:.68rem;
+  letter-spacing:.16em;
+  color:var(--accent);
+  border:1px solid rgba(43,87,214,.42);
+  border-radius:99px;
+  padding:1px 10px;
+  white-space:nowrap;
+}
+.tl__text{
+  margin:0;
+  font-size:clamp(.9rem,3.8vw,.96rem);
+  line-height:1.95;
+  color:#4E5766;
+}
+
+/* ============================================================
+   卡片（没舍得删的事）
+   ============================================================ */
+.cards{
+  display:grid;
+  gap:14px;
+  margin-top:clamp(26px,6vw,34px);
+}
+.card{
+  position:relative;
+  padding:22px 22px 20px;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:2px;
+  overflow:hidden;
+}
+.card::before{
+  content:"";
+  position:absolute; left:0; top:0; bottom:0;
+  width:4px; background:var(--accent);
+  transform:scaleY(0);
+  transform-origin:50% 0;
+  transition:transform .55s var(--ease) .15s;
+}
+.card.in::before{ transform:scaleY(1); }
+.card__no{
+  display:block;
+  font-size:.68rem;
+  letter-spacing:.22em;
+  color:var(--accent);
+  margin-bottom:6px;
+}
+.card__title{
+  margin:0 0 6px;
+  font-size:1.02rem;
+  font-weight:700;
+  letter-spacing:.02em;
+  color:var(--ink);
+}
+.card__text{
+  margin:0;
+  font-size:.9rem;
+  line-height:1.9;
+  color:#5A6472;
+}
+
+/* ============================================================
+   寄语
+   ============================================================ */
+.letter{
+  position:relative;
+  overflow:hidden;
+}
+.letter__body{
+  position:relative;
+  font-family:var(--serif);
+  font-size:clamp(1.04rem,4.5vw,1.22rem);
+  line-height:2.15;
+  letter-spacing:.045em;
+  color:rgba(242,245,251,.94);
+}
+.letter__body p{ margin-bottom:.9em; }
+.letter__body .em{ color:var(--accent); }
+.letter__sign{
+  display:flex; align-items:center; gap:12px;
+  margin-top:clamp(28px,6vw,36px);
+  font-size:.74rem;
+  letter-spacing:.2em;
+  color:rgba(242,245,251,.55);
+}
+.letter__sign::before{ content:""; width:32px; height:1px; background:var(--accent); }
+
+/* ============================================================
+   跑马灯
+   ============================================================ */
+.band{
+  background:var(--accent);
+  color:var(--ink);
+  overflow:hidden;
+  padding-block:13px;
+}
+.band__track{
+  display:flex;
+  align-items:center;
+  width:max-content;
+  line-height:1.5;
+  animation:marquee 26s linear infinite;
+}
+.band__track div{
+  display:flex;
+  flex:none;
+}
+.band__track span{
+  padding-inline:18px;
+  font-size:.82rem;
+  font-weight:800;
+  letter-spacing:.3em;
+  white-space:nowrap;
+}
+
+/* ============================================================
+   结尾
+   ============================================================ */
+.finale{
+  background:var(--ink);
+  color:var(--paper);
+  text-align:center;
+  padding-block:clamp(58px,14vw,92px);
+  padding-bottom:calc(clamp(58px,14vw,92px) + env(safe-area-inset-bottom));
+}
+.finale__big{
+  margin:0 0 18px;
+  font-size:clamp(1.9rem,8.6vw,2.6rem);
+  font-weight:800;
+  letter-spacing:.14em;
+  color:var(--paper);
+}
+.finale__big em{ font-style:normal; color:var(--accent); }
+.finale__text{
+  margin:0 auto;
+  max-width:20em;
+  font-size:clamp(.9rem,3.8vw,.98rem);
+  line-height:2.05;
+  color:rgba(242,245,251,.72);
+}
+.seal{
+  display:inline-flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:2px;
+  width:74px; height:74px;
+  margin-top:clamp(30px,7vw,42px);
+  border:2px solid var(--accent);
+  border-radius:3px;
+  color:var(--accent);
+  font-family:var(--serif);
+  transform:rotate(-5deg);
+}
+.seal b{ font-size:1.16rem; letter-spacing:.04em; line-height:1.2; }
+.seal small{ font-size:.58rem; letter-spacing:.2em; padding-left:.2em; }
+
+.foot{
+  margin-top:clamp(26px,6vw,34px);
+  font-size:.64rem;
+  line-height:1.9;
+  letter-spacing:.16em;
+  color:rgba(242,245,251,.34);
+}
+
+/* 回到顶部 */
+.top{
+  position:fixed;
+  right:18px;
+  bottom:calc(18px + env(safe-area-inset-bottom));
+  width:44px; height:44px;
+  display:grid; place-items:center;
+  border:none;
+  border-radius:50%;
+  background:var(--ink);
+  color:var(--paper);
+  cursor:pointer;
+  opacity:0;
+  transform:translateY(14px) scale(.9);
+  transition:opacity .35s var(--ease), transform .35s var(--ease), background .25s;
+  z-index:80;
+  -webkit-tap-highlight-color:transparent;
+}
+.top.show{ opacity:1; transform:none; }
+.top:active{ background:var(--accent-lit); color:var(--ink); }
+.top svg{ width:16px; height:16px; }
+
+/* ============================================================
+   滚动出现
+   ============================================================ */
+.js .reveal{
+  opacity:0;
+  transform:translateY(22px);
+  transition:opacity .8s var(--ease), transform .8s var(--ease);
+  transition-delay:var(--d, 0s);
+}
+.js .reveal.in{
+  opacity:1;
+  transform:none;
+}
+
+/* ============================================================
+   动画关键帧
+   ============================================================ */
+@keyframes numIn{ to{ transform:translateY(0); } }
+@keyframes fadeUp{
+  from{ opacity:0; transform:translateY(16px); }
+  to{ opacity:1; transform:translateY(0); }
+}
+@keyframes spin{ to{ transform:rotate(360deg); } }
+@keyframes lamp{
+  0%{ box-shadow:0 0 0 0 rgba(108,159,255,.55); }
+  70%{ box-shadow:0 0 0 18px rgba(108,159,255,0); }
+  100%{ box-shadow:0 0 0 0 rgba(108,159,255,0); }
+}
+@keyframes bob{
+  0%,100%{ transform:translateY(-1px); opacity:.55; }
+  50%{ transform:translateY(3px); opacity:1; }
+}
+@keyframes ring{
+  from{ opacity:.9; transform:scale(1); }
+  to{ opacity:0; transform:scale(2.6); }
+}
+@keyframes marquee{ to{ transform:translateX(-50%); } }
+
+/* ============================================================
+   大屏微调
+   ============================================================ */
+@media (min-width:760px){
+  .num{ font-size:min(15rem, 34vh); }
+  .hero__line{ font-size:1.3rem; }
+  .card{ padding:26px 28px 24px; }
+}
+
+/* 横屏 / 矮屏：首屏不再撑满，避免挤压 */
+@media (max-height:520px){
+  .hero{ min-height:auto; padding-block:84px 108px; }
+  .hero__bar{ display:none; }
+}
+
+/* 无动画偏好 */
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior:auto; }
+  *,*::before,*::after{
+    animation-duration:.001ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;
+  }
+  .js .reveal{ opacity:1; transform:none; }
+  .num__d i{ transform:none; }
+  .num__cn,.hero__sub,.hero__line,.hero__scroll,.hero__bar{ opacity:1; transform:none; }
+  .band__track{ animation:none; }
+}
+</style>
+</head>
+<body>
+
+<!--
+  想改内容：直接搜索下面这些词替换即可
+  · 大学生科创时间中心 → 你们的单位全称
+  · 十七届主席 / 17 → 你的届数与职务
+  · 十九 / 第十九届 → 今年的届数
+-->
+
+<div class="progress" aria-hidden="true"><span id="bar"></span></div>
+
+<!-- ===================== 首屏 ===================== -->
+<header class="hero">
+  <div class="hero__bg" aria-hidden="true">
+    <div class="ring"></div>
+    <div class="hero__rule"></div>
+  </div>
+
+  <div class="hero__inner wrap" id="heroInner">
+    <p class="tag"><i></i><b>大学生科创实践中心</b></p>
+
+    <div class="num" role="img" aria-label="第十九届">
+      <span class="num__d"><i>1</i></span>
+      <span class="num__d"><i>9</i></span>
+      <span class="num__cn">届</span>
+    </div>
+
+    <p class="hero__sub">换 届 纪 念</p>
+    <p class="hero__line">十七届的我，在这里站了很久。</p>
+  </div>
+
+  <div class="hero__bar">
+    <p class="hero__note"><i aria-hidden="true"></i>灯还亮着 · 十九届</p>
+    <span class="hero__scroll" aria-hidden="true">
+      下滑
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    </span>
+  </div>
+</header>
+
+<!-- ===================== 01 换届 ===================== -->
+<section class="section">
+  <div class="wrap">
+    <p class="chapter reveal"><b>01</b>换届</p>
+    <h2 class="reveal">换届，是把一盏灯<br>交给下一个人</h2>
+
+    <div class="body-text">
+      <p class="reveal">那天我把文件夹、钥匙，还有一本写满待办的笔记交出去。文件夹边角磨白了，钥匙上多了一道划痕，笔记的最后一页还空着——我知道，它会被填满的。</p>
+      <p class="reveal">后来是十八届，再后来是十九届。现在我站在台下，看你们在台上说话的样子，忽然明白：所谓传承，不是谁把谁复制一遍，而是同一件事，被一群不同的人，认真地爱过。</p>
+    </div>
+
+    <blockquote class="quote reveal">
+      “交给你了。”
+      <span>这四个字，我们都说得很轻，也都很重。</span>
+    </blockquote>
+  </div>
+</section>
+
+<!-- ===================== 02 时间轴 ===================== -->
+<section class="section section--paper2">
+  <div class="wrap">
+    <p class="chapter reveal"><b>02</b>三代人</p>
+    <h2 class="reveal">三代人的同一盏灯</h2>
+
+    <div class="tl" id="tl">
+      <div class="tl__track" aria-hidden="true"></div>
+      <div class="tl__fill" id="tlFill" aria-hidden="true"></div>
+
+      <article class="tl__item reveal">
+        <div class="tl__head">
+          <span class="tl__year">17</span>
+          <span class="tl__role">我在这里</span>
+        </div>
+        <p class="tl__text">最后一次例会，我把“记得关灯”说了三遍。其实我知道，灯从来不是被谁关掉的，是被下一届接过去的。</p>
+      </article>
+
+      <article class="tl__item reveal">
+        <div class="tl__head">
+          <span class="tl__year">18</span>
+          <span class="tl__role">我在台下</span>
+        </div>
+        <p class="tl__text">听说你们把活动办到了更远的地方，加了新的名字，也删掉过一些旧的规矩。很好，它该长成你们的样子。</p>
+      </article>
+
+      <article class="tl__item reveal">
+        <div class="tl__head">
+          <span class="tl__year">19</span>
+          <span class="tl__role">你们在这里</span>
+        </div>
+        <p class="tl__text">第十九届，灯还亮着。比我们那时候，更亮一点。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 03 三件事 ===================== -->
+<section class="section">
+  <div class="wrap">
+    <p class="chapter reveal"><b>03</b>存档</p>
+    <h2 class="reveal">三件没舍得删的事</h2>
+
+    <div class="cards">
+      <article class="card reveal" style="--d:.05s">
+        <span class="card__no">OBJ. 01</span>
+        <h3 class="card__title">凌晨一点的策划案</h3>
+        <p class="card__text">光标在最后一行闪，像在替我犹豫：要不要再加一个环节。最后没有加，后来想想，还好没有。</p>
+      </article>
+
+      <article class="card reveal" style="--d:.15s">
+        <span class="card__no">OBJ. 02</span>
+        <h3 class="card__title">那间借来的教室</h3>
+        <p class="card__text">投影仪总也连不上，我们就用嘴讲完了整个方案。奇怪的是，那一次大家都听懂了。</p>
+      </article>
+
+      <article class="card reveal" style="--d:.25s">
+        <span class="card__no">OBJ. 03</span>
+        <h3 class="card__title">一群不肯散的人</h3>
+        <p class="card__text">会早就开完了，还有人在门口站着，说明天见。明天见了三年，也没觉得多。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 04 寄语 ===================== -->
+<section class="section section--dark letter">
+  <div class="wrap">
+    <p class="chapter reveal"><b>04</b>寄语</p>
+
+    <div class="letter__body">
+      <p class="reveal">我原以为科创中心是一个地方：有桌子，有白板，有一台永远连不上网的打印机。</p>
+      <p class="reveal">后来才知道，它是一个<span class="em">动词</span>——<br>是一届人把一个念头递给下一届人，然后它自己，继续长。</p>
+      <p class="reveal">所以十九届，你们不必成为我们。<br>你们只要成为你们，<br>再把它，交给二十届。</p>
+    </div>
+
+    <p class="letter__sign reveal">十七届主席</p>
+  </div>
+</section>
+
+<!-- ===================== 跑马灯 ===================== -->
+<div class="band" aria-hidden="true">
+  <div class="band__track">
+    <div>
+      <span>热爱</span><span>·</span><span>传承</span><span>·</span><span>灯火</span><span>·</span><span>接力</span><span>·</span>
+      <span>热爱</span><span>·</span><span>传承</span><span>·</span><span>灯火</span><span>·</span><span>接力</span><span>·</span>
+      <span>热爱</span><span>·</span><span>传承</span><span>·</span><span>灯火</span><span>·</span><span>接力</span><span>·</span>
+      <span>热爱</span><span>·</span><span>传承</span><span>·</span><span>灯火</span><span>·</span><span>接力</span><span>·</span>
+      <span>热爱</span><span>·</span><span>传承</span><span>·</span><span>灯火</span><span>·</span><span>接力</span><span>·</span>
+      <span>热爱</span><span>·</span><span>传承</span><span>·</span><span>灯火</span><span>·</span><span>接力</span><span>·</span>
+      <span>热爱</span><span>·</span><span>传承</span><span>·</span><span>灯火</span><span>·</span><span>接力</span><span>·</span>
+      <span>热爱</span><span>·</span><span>传承</span><span>·</span><span>灯火</span><span>·</span><span>接力</span><span>·</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== 05 结尾 ===================== -->
+<footer class="finale">
+  <div class="wrap">
+    <p class="finale__big reveal">十九，<em>久</em>也。</p>
+    <p class="finale__text reveal">换届不是告别，只是把名字往后挪一格。<br>你们往前走，我们就在名字里看着。<br>愿这盏灯，一直有人接。</p>
+
+    <div class="seal reveal" aria-label="十七届主席印">
+      <b>17</b>
+      <small>主席</small>
+    </div>
+
+    <p class="foot reveal">
+      大学生科创实践中心 · 第十九届换届<br>
+      写于换届之际 · 个人纪念
+    </p>
+  </div>
+</footer>
+
+<button class="top" id="toTop" type="button" aria-label="回到顶部">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M12 19V5M5 12l7-7 7 7"/>
+  </svg>
+</button>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  root.classList.add('js');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- 滚动出现 ---------- */
+  var revealEls = [].slice.call(document.querySelectorAll('.reveal'));
+
+  if (!('IntersectionObserver' in window) || reduce) {
+    revealEls.forEach(function (el) { el.classList.add('in'); });
+    [].forEach.call(document.querySelectorAll('.tl__item'), function (el) {
+      el.classList.add('in');
+      el.classList.add('reveal', 'in');
+    });
+    document.getElementById('tlFill').style.transform = 'scaleY(1)';
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.16, rootMargin: '0px 0px -6% 0px' });
+
+    revealEls.forEach(function (el) { io.observe(el); });
+
+    /* 时间轴圆点：稍微晚一点亮 */
+    var ioDot = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          ioDot.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.4 });
+    [].forEach.call(document.querySelectorAll('.tl__item'), function (el) {
+      ioDot.observe(el);
+    });
+  }
+
+  /* ---------- 进度条 / 时间轴线 / 首屏视差 ---------- */
+  var bar = document.getElementById('bar');
+  var tl = document.getElementById('tl');
+  var tlFill = document.getElementById('tlFill');
+  var heroInner = document.getElementById('heroInner');
+  var topBtn = document.getElementById('toTop');
+  var ticking = false;
+
+  function clamp(n, a, b) { return Math.min(b, Math.max(a, n)); }
+
+  function onScroll() {
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - doc.clientHeight;
+    var y = window.pageYOffset || doc.scrollTop;
+    var vh = window.innerHeight;
+
+    if (bar) bar.style.transform = 'scaleX(' + (max > 0 ? clamp(y / max, 0, 1) : 0) + ')';
+
+    if (tl && tlFill && !reduce) {
+      var r = tl.getBoundingClientRect();
+      var p = clamp((vh * 0.72 - r.top) / r.height, 0, 1);
+      tlFill.style.transform = 'scaleY(' + p + ')';
+    }
+
+    if (heroInner && !reduce && y < vh) {
+      heroInner.style.transform = 'translate3d(0,' + (y * 0.16).toFixed(1) + 'px,0)';
+      heroInner.style.opacity = clamp(1 - y / (vh * 0.72), 0, 1).toFixed(2);
+    }
+
+    if (topBtn) topBtn.classList.toggle('show', y > 520);
+
+    ticking = false;
+  }
+
+  window.addEventListener('scroll', function () {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(onScroll);
+    }
+  }, { passive: true });
+
+  window.addEventListener('resize', onScroll, { passive: true });
+  onScroll();
+
+  /* ---------- 回到顶部 ---------- */
+  var toTop = document.getElementById('toTop');
+  if (toTop) {
+    toTop.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    });
+  }
+})();
+</script>
+</body>
+</html>
 
